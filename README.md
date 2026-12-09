@@ -1,69 +1,144 @@
-# Explorador CIM UC 
+# Explorador CIM UC — Centro de Innovación en Madera
 
-App Android (Kotlin + Jetpack Compose + MVVM) para la asignatura **DSY1105 – Desarrollo de Aplicaciones Móviles**.
-Permite explorar un catálogo **ficticio** del Centro UC de Innovación en Madera (CIM UC), guardar favoritos,
-ver el detalle de cada contenido, cambiar la foto de perfil y enviar un contacto **simulado**.
+Aplicación Móvil Android (Kotlin + Jetpack Compose + MVVM) + Microservicio Backend (Spring Boot 3 + H2 Database) para las Evaluaciones Parciales 4 y 5 de la asignatura **DSY1105 – Desarrollo de Aplicaciones Móviles**.
 
-> Todos los datos son ficticios. El contacto no se envía a nadie.
+Permite explorar el catálogo técnico del **Centro de Innovación en Madera (CIM UC)** y la **Pontificia Universidad Católica de Chile (PUC)**, consultar indicadores económicos de edificación en tiempo real vía **API Externa**, sincronizar solicitudes de contacto mediante un **Microservicio propio en Spring Boot**, guardar favoritos con **DataStore**, y gestionar perfil con cámara/galería.
 
-## Pantallas
+---
 
-| Pantalla | Qué muestra | Guía |
-|---|---|---|
-| **Explorar** | TopAppBar + menú lateral + barra inferior, buscador, filtros y tarjetas. Cambia de diseño según el tamaño de pantalla. | 8, 9, 10 |
-| **Detalle** | Datos del contenido, botón *Guardar* animado y contenidos relacionados. | 10, 12 |
-| **Guardados** | Favoritos guardados con DataStore. | 12 |
-| **Mi perfil** | Foto circular desde galería o cámara. | 13 |
-| **Contacto** | Formulario con validaciones por campo. | 11 |
-| **Resumen** | Datos ingresados (mismo ViewModel) con check animado. | 11, 12 |
+## 📱 Pantallas de la Aplicación
 
-## Estructura del proyecto (MVVM)
+| Pantalla | Qué muestra / Funcionalidad |
+|---|---|
+| **Splash Screen** | Animación institucional con logotipos **CIM UC / PUC**, transición con escala y transparencia. |
+| **Explorar** | Menú lateral (Drawer), buscador, filtros, lista adaptable y **Banner de Indicadores Económicos de Edificación (API Externa Retrofit)**. |
+| **Detalle** | Descripción completa, botón animado de favoritos y contenidos relacionados. |
+| **Guardados** | Colección de contenidos guardados en persistencia local (**DataStore Preferences**). |
+| **Mi Perfil** | Gestión de fotografía circular mediante **Cámara / Galería** (FileProvider). |
+| **Contacto** | Formulario validado (nombre, correo, teléfono y empresa opcionales, mensaje) enviado en tiempo real al **Microservicio Spring Boot**. |
+| **Resumen & Backend** | Confirmación animada y **gestión CRUD completa en tiempo real** del microservicio Spring Boot (listar, **editar** con diálogo y eliminar registros). |
+
+---
+
+## 🌐 Endpoints y Conexiones Externas
+
+### 1. API Externa (Retrofit + Gson)
+- **Proveedor:** `https://mindicador.cl/api`
+- **Uso:** Obtención en tiempo real de los valores de **UF**, **Dólar** y **UTM** para la estimación de costos en proyectos de construcción e innovación en madera en Chile.
+
+### 2. Microservicio Backend Propio (Spring Boot 3 + Spring Data JPA + H2)
+- **Base URL:** `http://10.0.2.2:8080/api/contactos` (o `http://localhost:8080/api/contactos`)
+- **Endpoints CRUD disponibles:**
+  - `GET /api/contactos` — Listar todas las solicitudes enviadas.
+  - `POST /api/contactos` — Crear una nueva solicitud de contacto desde la app móvil.
+  - `GET /api/contactos/{id}` — Obtener una solicitud por ID.
+  - `PUT /api/contactos/{id}` — Actualizar una solicitud existente.
+  - `DELETE /api/contactos/{id}` — Eliminar una solicitud del servidor.
+
+---
+
+## 🏗️ Estructura del Proyecto (MVVM + Microservicio)
 
 ```
-app/src/main/java/com/example/innovamadera_grupo2/
-├── MainActivity.kt            Llama a AppNavigation()
-├── model/                     Contenido, ExplorarUiState, ContactoUiState (data class)
-├── repository/                ContenidoRepository (catálogo ficticio local)
-├── data/                      FavoritosDataStore (DataStore Preferences)
-├── navigation/                Screen (rutas), NavigationEvent, AppNavigation (NavHost)
-├── viewmodel/                 MainViewModel (eventos de navegación), ExplorarViewModel,
-│                              FavoritosViewModel, ContactoViewModel, PerfilViewModel
-└── ui/
-    ├── theme/                 Colores, tipografía y tema Material 3
-    ├── utils/                 WindowSizeUtils (tamaño de pantalla), ImagenUtils (Uri de la cámara)
-    ├── components/            BarraSuperior, BarraInferior, TarjetaContenido, filtros, ImagenInteligente
-    └── screens/               Pantallas (solo dibujan el estado que expone el ViewModel)
+Explorador-CIM-UC/
+├── app/src/main/java/com/example/innovamadera_grupo2/
+│   ├── MainActivity.kt            Contenedor principal
+│   ├── data/
+│   │   ├── api/                   BackendApiService, ExternalApiService
+│   │   ├── model/                 IndicadoresDto, ContactoBackendDto
+│   │   └── FavoritosDataStore.kt  Persistencia DataStore
+│   ├── model/                     Modelos de dominio (Contenido, ContactoUiState, etc.)
+│   ├── navigation/                Screen (rutas sealed class), AppNavigation (NavHost)
+│   ├── repository/                BackendRepository, ExternalApiRepository, ContenidoRepository
+│   ├── viewmodel/                 MainViewModel, ExplorarViewModel, FavoritosViewModel, ContactoViewModel
+│   └── ui/
+│       ├── components/            BarraSuperior, BarraInferior, FiltrosExplorar, TarjetaContenido (BannerIndicadores en ExplorarScreen)
+│       └── screens/               SplashScreen, ExplorarScreen, DetalleScreen, GuardadosScreen, ContactoScreen, ResumenScreen
+│
+└── backend/innovamadera-backend/   Microservicio Spring Boot
+    ├── pom.xml                    Configuración Maven (Java 17, Spring Boot 3, JPA, H2, Validation)
+    └── src/main/java/com/innovamadera/backend/
+        ├── InnovaMaderaBackendApplication.java
+        ├── controller/ContactoController.java  Endpoints REST CRUD
+        ├── entity/ContactoEntity.java         Entidad JPA
+        └── repository/ContactoRepository.java JPA Repository
 ```
 
-## Cómo se aplica cada guía
+---
 
-- **Guía 7 – Configuración MVVM:** carpetas `ui/`, `viewmodel/`, `model/`, `repository/` y nombre `InnovaMadera_Grupo2`.
-- **Guía 8 – Pantalla base:** `Scaffold` + `TopAppBar` + `Column`/`Row`/`Text`/`Button`/`Image` (logo en `res/drawable/logo.xml`, visible en el menú lateral) con `Modifier`.
-- **Guía 9 – Adaptabilidad:** `ui/utils/WindowSizeUtils.kt` y `ExplorarScreen.kt` (`ExplorarCompacta`, `ExplorarMediana`, `ExplorarExpandida`).
-- **Guía 10 – Navegación:** `Screen` (sealed class), `NavigationEvent`, `MainViewModel` (`SharedFlow`), `NavHost`, `ModalNavigationDrawer` y `NavigationBar`.
-- **Guía 11 – Formularios:** `ContactoUiState` / `ContactoErrores`, `ContactoViewModel.validarFormulario()`, `OutlinedTextField` con `isError` y `supportingText`, `Checkbox`; el `ResumenScreen` lee el mismo ViewModel.
-- **Guía 12 – Animaciones y estados:** `DataStore` (favoritos), `CircularProgressIndicator` de carga, `animateColorAsState`, `derivedStateOf`, `AnimatedVisibility`, `rememberSaveable`.
-- **Guía 13 – Cámara y galería:** permisos en `AndroidManifest.xml`, `FileProvider`, `GetContent()` y `TakePicture()` con `rememberLauncherForActivityResult`, componente `ImagenInteligente`.
+## 🧪 Pruebas (Guía 15: Kotest + JUnit 5 + MockK + Compose UI Test)
 
-## Cómo ejecutar
+**Pruebas unitarias** (`app/src/test`, estrategia de testing híbrido con **Kotest** sobre **JUnit 5**, **MockK** para simular dependencias y **kotlinx-coroutines-test** para las corrutinas). Ninguna usa red real: los repositorios y servicios Retrofit se simulan.
 
-1. Abrir la carpeta en Android Studio y esperar la sincronización de Gradle (JDK 17+).
-2. Elegir un emulador (Device Manager) o un teléfono real y ejecutar el módulo `app`.
-3. Para ver el diseño adaptable, probar un teléfono, una tablet pequeña (Medium) y una tablet grande / escritorio (Expanded).
-4. La cámara se prueba mejor en un teléfono real (en el emulador usa la cámara virtual).
-5. Pruebas unitarias: `./gradlew testDebugUnitTest`.
+| Archivo | Qué valida |
+|---|---|
+| `ContactoViewModelTest` | Validación del formulario, GET inicial, POST (éxito y falla sin navegar), **PUT** (válido e inválido) y DELETE |
+| `BackendRepositoryTest` | Repositorio del microservicio con `BackendApiService` simulado (listar, crear, **actualizar**, eliminar, errores de red/404) |
+| `ExternalApiRepositoryTest` | Consumo de mindicador.cl: formato de UF/dólar/UTM, `N/D` y manejo de errores |
+| `ExplorarViewModelTest` | Búsqueda, filtros, carga de indicadores de la API externa |
+| `ContenidoRepositoryTest` | Búsqueda, obtención por ID y relacionados del catálogo local |
+| `MainViewModelTest` | Eventos de navegación (`NavigateTo`, `PopBackStack`) |
 
-## Trabajo colaborativo (GitHub + Trello)
+**Pruebas de UI** (`app/src/androidTest`, Compose UI Test): `BannerIndicadoresTest` y `ContactoScreenTest` (requieren emulador o dispositivo).
 
-Commits sugeridos por las guías: `Inicio de proyecto + estructura base MVVM`, `Pantalla HomeScreen con estructura Scaffold`,
-`Navegación y menú generado`, `Formulario y resumen funcional`, `Estado y animaciones`, `Funcionalidad cámara y galería integrada`.
-Tablero Trello con listas **Por hacer / En curso / Finalizado**.
+**Pruebas del backend** (`backend/.../ContactoControllerTest`): `@WebMvcTest` con MockMvc (200, 201, 400 por validación y 404).
 
-## Integrantes
+Ejecución:
+```bash
+./gradlew testDebugUnitTest            # unitarias (Kotest/JUnit 5)
+./gradlew connectedDebugAndroidTest    # UI (emulador o dispositivo conectado)
+cd backend/innovamadera-backend && mvn test
+```
 
-Equipo N°2: Carlos Pinilla · Matías Chávez · Matías Gómez · Enmanuel Chirinos
+## 📦 APK firmado
 
-## Documentación del caso
+La firma se configura en `app/build.gradle.kts` (`signingConfigs.release` → `app/innovamadera.jks`, alias `innova_key`).
+```bash
+./gradlew assembleRelease
+# Resultado: app/build/outputs/apk/release/app-release.apk
+```
 
-Los documentos de análisis (replanteamiento del caso, requerimientos, historias de usuario, modelo de datos y mockups)
-están en `docs/`. Se mantienen tal como se entregaron: describen el caso completo, y esta versión implementa solo una parte simple de él.
+---
+
+## 🔑 Firma Digital y Generación de APK Release
+
+El proyecto cuenta con configuración de firma digital en `app/build.gradle.kts`:
+- **Keystore:** `app/innovamadera.jks`
+- **Alias:** `innova_key`
+- **Algoritmo:** RSA 2048 bits (válido por 10.000 días)
+- **Ubicación del ejecutable:** `app/build/outputs/apk/release/app-release.apk`
+
+Comando de compilación:
+```bash
+./gradlew assembleRelease
+```
+
+---
+
+## 🚀 Pasos para Ejecutar
+
+1. **Iniciar el Backend Spring Boot:**
+   ```bash
+   cd backend/innovamadera-backend
+   mvn spring-boot:run
+   ```
+   *(El servidor iniciará en el puerto 8080 con base de datos H2 en archivo (`./data`, persiste al reiniciar) en `http://localhost:8080/api/contactos`)*
+
+2. **Iniciar la Aplicación Android:**
+   - Abrir el proyecto en Android Studio.
+   - Ejecutar en emulador (*Medium Phone*) o dispositivo físico.
+   - La app se conectará automáticamente al microservicio Spring Boot (`10.0.2.2:8080`) y a la API Externa.
+
+---
+
+## 👥 Integrantes y Trabajo Colaborativo
+
+**Equipo N°2:**
+- Carlos Pinilla
+- Matías Chávez
+- Matías Gómez
+- Enmanuel Chirinos
+
+**Planificación:**
+- **GitHub:** Commits técnicos organizados por componente y desarrollador.
+- **Trello:** Tablero de planificación con historias de usuario y tareas en *Por hacer / En curso / Finalizado*.
