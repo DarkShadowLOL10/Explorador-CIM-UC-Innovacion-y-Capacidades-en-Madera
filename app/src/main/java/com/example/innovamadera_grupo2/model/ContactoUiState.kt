@@ -5,6 +5,8 @@ data class ContactoUiState(
     val interes: String = "",               // contenido que motivó el contacto
     val nombre: String = "",
     val correo: String = "",
+    val telefono: String = "",              // opcional
+    val empresa: String = "",               // opcional
     val mensaje: String = "",
     val aceptaTerminos: Boolean = false,
     val errores: ContactoErrores = ContactoErrores()

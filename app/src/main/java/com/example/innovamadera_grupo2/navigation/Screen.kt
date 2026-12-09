@@ -4,6 +4,7 @@ package com.example.innovamadera_grupo2.navigation
 sealed class Screen(val route: String) {
 
     // Rutas simples (sin argumentos)
+    data object Splash : Screen("splash_page")
     data object Explorar : Screen("explorar_page")
     data object Guardados : Screen("guardados_page")
     data object Perfil : Screen("perfil_page")

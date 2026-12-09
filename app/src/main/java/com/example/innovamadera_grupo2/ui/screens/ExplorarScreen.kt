@@ -17,9 +17,14 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
@@ -37,8 +42,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.innovamadera_grupo2.R
+import com.example.innovamadera_grupo2.data.model.IndicadorResumen
 import com.example.innovamadera_grupo2.model.Contenido
 import com.example.innovamadera_grupo2.model.ExplorarUiState
 import com.example.innovamadera_grupo2.navigation.Screen
@@ -80,16 +87,16 @@ fun ExplorarScreen(
         drawerState = drawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Image(
-                    painter = painterResource(id = R.drawable.logo),
-                    contentDescription = "Logo CIM UC",
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(120.dp),
-                    contentScale = ContentScale.Crop
-                )
+                        .height(160.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    EscudoUC(size = 110.dp)
+                }
                 Text(
-                    text = "Menú",
+                    text = "Menú Principal",
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(16.dp)
                 )
@@ -158,7 +165,7 @@ fun ExplorarScreen(
     }
 }
 
-// Teléfono: búsqueda + filtros horizontales + lista de 1 columna
+// Teléfono: banner API + búsqueda + filtros horizontales + lista de 1 columna
 @Composable
 fun ExplorarCompacta(
     modifier: Modifier,
@@ -167,11 +174,18 @@ fun ExplorarCompacta(
     viewModel: ExplorarViewModel,
     onContenidoClick: (Contenido) -> Unit
 ) {
+    val indicadores by viewModel.indicadores.collectAsState()
+
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        BannerIndicadores(
+            indicadores = indicadores,
+            onActualizar = { viewModel.cargarIndicadores() },
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+        )
         BarraBusqueda(
             texto = estado.busqueda,
             onTextoChange = viewModel::onBusquedaChange,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)
+            modifier = Modifier.padding(horizontal = 16.dp)
         )
         FiltrosHorizontales(estado.tipo, viewModel::onTipoChange)
         Text(
@@ -272,6 +286,68 @@ fun ListaResultados(
                     esFavorito = contenido.id in favoritos,
                     onClick = { onContenidoClick(contenido) }
                 )
+            }
+        }
+    }
+}
+
+// Componente visual para mostrar los indicadores consumidos de la API Externa (Retrofit)
+@Composable
+fun BannerIndicadores(
+    indicadores: IndicadorResumen,
+    onActualizar: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "🌐 Indicadores Económicos de Construcción (API Externa)",
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.primary
+                )
+                IconButton(onClick = onActualizar) {
+                    Icon(
+                        imageVector = Icons.Default.Refresh,
+                        contentDescription = "Actualizar API",
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+
+            if (indicadores.cargando) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(vertical = 4.dp)
+                ) {
+                    CircularProgressIndicator(modifier = Modifier.height(20.dp).width(20.dp))
+                    Text("Obteniendo datos en tiempo real...", style = MaterialTheme.typography.bodySmall)
+                }
+            } else if (indicadores.error != null) {
+                Text(
+                    text = indicadores.error,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text("UF: ${indicadores.uf}", style = MaterialTheme.typography.bodyMedium)
+                    Text("USD: ${indicadores.dolar}", style = MaterialTheme.typography.bodyMedium)
+                    Text("UTM: ${indicadores.utm}", style = MaterialTheme.typography.bodyMedium)
+                }
             }
         }
     }

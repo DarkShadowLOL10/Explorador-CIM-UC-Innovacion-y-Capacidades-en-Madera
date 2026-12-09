@@ -36,6 +36,9 @@ fun ContactoScreen(
     viewModel: ContactoViewModel
 ) {
     val estado by viewModel.estado.collectAsState()
+    val cargando by viewModel.cargandoBackend.collectAsState()
+    val mensajeBackend by viewModel.mensajeBackend.collectAsState()
+    val mensajeEsError by viewModel.mensajeEsError.collectAsState()
 
     Scaffold(
         topBar = {
@@ -60,7 +63,7 @@ fun ContactoScreen(
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = "Este contacto es una simulación académica: no se envía a nadie.",
+                text = "Tu solicitud se envía al microservicio Spring Boot del proyecto y queda registrada allí.",
                 style = MaterialTheme.typography.bodySmall
             )
 
@@ -92,6 +95,23 @@ fun ContactoScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
+            // Campos opcionales: teléfono y empresa
+            OutlinedTextField(
+                value = estado.telefono,
+                onValueChange = viewModel::onTelefonoChange,
+                label = { Text("Teléfono (opcional)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = estado.empresa,
+                onValueChange = viewModel::onEmpresaChange,
+                label = { Text("Empresa (opcional)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
             // Campo mensaje
             OutlinedTextField(
                 value = estado.mensaje,
@@ -120,16 +140,27 @@ fun ContactoScreen(
                 Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
 
-            // Botón: enviar (navega al resumen solo si todo es válido)
+            // Resultado de la operación contra el microservicio (error de conexión, etc.)
+            mensajeBackend?.let { msg ->
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (mensajeEsError) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.primary
+                )
+            }
+
+            // Botón: enviar (envía al microservicio Spring Boot y navega al resumen solo si tuvo éxito)
             Button(
                 onClick = {
-                    if (viewModel.validarFormulario()) {
+                    viewModel.enviarFormularioABackend {
                         mainViewModel.navigateTo(Screen.Resumen)
                     }
                 },
+                enabled = !cargando,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Enviar solicitud")
+                Text("Enviar solicitud a Microservicio")
             }
         }
     }

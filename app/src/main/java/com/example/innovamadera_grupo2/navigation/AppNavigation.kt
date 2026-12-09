@@ -14,6 +14,7 @@ import com.example.innovamadera_grupo2.ui.screens.ExplorarScreen
 import com.example.innovamadera_grupo2.ui.screens.GuardadosScreen
 import com.example.innovamadera_grupo2.ui.screens.PerfilScreen
 import com.example.innovamadera_grupo2.ui.screens.ResumenScreen
+import com.example.innovamadera_grupo2.ui.screens.SplashScreen
 import com.example.innovamadera_grupo2.viewmodel.ContactoViewModel
 import com.example.innovamadera_grupo2.viewmodel.ExplorarViewModel
 import com.example.innovamadera_grupo2.viewmodel.FavoritosViewModel
@@ -52,8 +53,11 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Explorar.route
+        startDestination = Screen.Splash.route
     ) {
+        composable(Screen.Splash.route) {
+            SplashScreen(mainViewModel)
+        }
         composable(Screen.Explorar.route) {
             ExplorarScreen(mainViewModel, explorarViewModel, favoritosViewModel)
         }

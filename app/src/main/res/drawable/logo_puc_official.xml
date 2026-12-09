@@ -1,0 +1,69 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="300"
+    android:viewportHeight="300">
+
+    <!-- Círculo Base Azul Cobalto UC -->
+    <path
+        android:fillColor="#0033A0"
+        android:pathData="M150,50 C94.8,50 50,94.8 50,150 C50,205.2 94.8,250 150,250 C205.2,250 250,205.2 250,150 C250,94.8 205.2,50 150,50 Z" />
+
+    <!-- Anillo Exterior Dorado -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M150,54 C97,54 54,97 54,150 C54,203 97,246 150,246 C203,246 246,203 246,150 C246,97 203,54 150,54 Z M150,66 C196.4,66 234,103.6 234,150 C234,196.4 196.4,234 150,234 C103.6,234 66,196.4 66,150 C66,103.6 103.6,66 150,66 Z" />
+
+    <!-- Cruz Divisoria Cuadrantes (Dorado) -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M147,70h6v160h-6z" />
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M70,147h160v6h-160z" />
+
+    <!-- Cuadrante 1 (Arriba Izq): Cruz & Cáliz -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M106,85h8v45h-8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M95,97h30v8h-30z" />
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M98,120 M98,120 C98,132 122,132 122,120 L122,114 L98,114 Z M106,132 h8 v10 h-8 Z" />
+
+    <!-- Cuadrante 2 (Arriba Der): Compás y Escuadra -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M180,82 L198,128 H188 L180,108 L172,128 H162 Z" />
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M166,122 H194 V128 H166 Z" />
+
+    <!-- Cuadrante 3 (Abajo Izq): Monograma Sacro (Chi-Rho / M) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M98,162 H106 V208 H98 Z M106,162 C118,162 124,170 124,180 C124,190 118,198 106,198 H106 V162 Z M106,170 V190 C114,190 116,186 116,180 C116,174 114,170 106,170 Z" />
+
+    <!-- Cuadrante 4 (Abajo Der): Balanza / Justicia -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M178,162 h4 v40 h-4 Z M162,170 h36 v4 h-36 Z" />
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M160,188 A10,10 0,0,0 174,188 Z M186,188 A10,10 0,0,0 200,188 Z" />
+
+    <!-- Tiara Papal Superior & Llaves de San Pedro -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M136,36 C136,24 164,24 164,36 L168,48 H132 Z M146,18 H154 V24 H146 Z M140,21 H160 V24 H140 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M148,10 h4 v10 h-4 Z M144,14 h12 v4 h-12 Z" />
+
+    <!-- Llaves cruzadas detrás de la Tiara -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M124,28 L176,54 L172,58 L120,32 Z M176,28 L124,54 L120,50 L172,24 Z" />
+</vector>

@@ -78,7 +78,7 @@ fun DetalleScreen(
             animationSpec = tween(durationMillis = 500),
             label = "colorBoton"
         )
-        // Texto derivado del estado
+        //   Texto derivado del estado
         val textoBoton by remember(esFavorito) {
             derivedStateOf { if (esFavorito) "Quitar de guardados" else "Guardar" }
         }

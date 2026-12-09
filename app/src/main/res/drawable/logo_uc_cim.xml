@@ -1,0 +1,45 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="280"
+    android:viewportHeight="280">
+
+    <!-- Escudo / Fondo Circular UC -->
+    <path
+        android:fillColor="#002B49"
+        android:pathData="M140,20 C73.7,20 20,73.7 20,140 C20,206.3 73.7,260 140,260 C206.3,260 260,206.3 260,140 C260,73.7 206.3,20 140,20 Z" />
+
+    <!-- Anillo dorado exterior -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M140,30 C79.2,30 30,79.2 30,140 C30,200.8 79.2,250 140,250 C200.8,250 250,200.8 250,140 C250,79.2 200.8,30 140,30 Z M140,38 C196.3,38 242,83.7 242,140 C242,196.3 196.3,242 140,242 C83.7,242 38,196.3 38,140 C38,83.7 83.7,38 140,38 Z" />
+
+    <!-- Tronco de Madera / Anillos CIM (Verde Roble / Dorado) -->
+    <path
+        android:fillColor="#1F4D3A"
+        android:pathData="M140,140m-60,0a60,60 0,1 1,120 0a60,60 0,1 1,-120 0" />
+
+    <path
+        android:fillColor="#B9E04C"
+        android:pathData="M140,140m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+
+    <path
+        android:fillColor="#1F4D3A"
+        android:pathData="M140,140m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0" />
+
+    <path
+        android:fillColor="#B9E04C"
+        android:pathData="M140,140m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
+
+    <path
+        android:fillColor="#1F4D3A"
+        android:pathData="M140,140m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+
+    <!-- Cruz UC estilizada en el centro -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M136,105h8v70h-8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M105,136h70v8h-70z" />
+</vector>
