@@ -44,7 +44,7 @@ Explorador-CIM-UC/
 ├── app/src/main/java/com/example/innovamadera_grupo2/
 │   ├── MainActivity.kt            Contenedor principal
 │   ├── data/
-│   │   ├── api/                   BackendApiService, ExternalApiService
+│   │   ├── remote/                BackendApiService, ExternalApiService
 │   │   ├── model/                 IndicadoresDto, ContactoBackendDto
 │   │   └── FavoritosDataStore.kt  Persistencia DataStore
 │   ├── model/                     Modelos de dominio (Contenido, ContactoUiState, etc.)
@@ -54,14 +54,19 @@ Explorador-CIM-UC/
 │   └── ui/
 │       ├── components/            BarraSuperior, BarraInferior, FiltrosExplorar, TarjetaContenido (BannerIndicadores en ExplorarScreen)
 │       └── screens/               SplashScreen, ExplorarScreen, DetalleScreen, GuardadosScreen, ContactoScreen, ResumenScreen
+├── app/src/test/                  Pruebas unitarias (Kotest + JUnit 5 + MockK)
+├── app/src/androidTest/           Pruebas de UI (Compose UI Test)
 │
 └── backend/innovamadera-backend/   Microservicio Spring Boot
     ├── pom.xml                    Configuración Maven (Java 17, Spring Boot 3, JPA, H2, Validation)
-    └── src/main/java/com/innovamadera/backend/
-        ├── InnovaMaderaBackendApplication.java
-        ├── controller/ContactoController.java  Endpoints REST CRUD
-        ├── entity/ContactoEntity.java         Entidad JPA
-        └── repository/ContactoRepository.java JPA Repository
+    ├── src/main/java/com/innovamadera/backend/
+    │   ├── InnovaMaderaBackendApplication.java
+    │   ├── controller/ContactoController.java  Endpoints REST CRUD
+    │   ├── controller/ManejadorErrores.java    Respuestas 400 de validación
+    │   ├── entity/ContactoEntity.java          Entidad JPA validada
+    │   └── repository/ContactoRepository.java  JPA Repository
+    └── src/test/java/com/innovamadera/backend/
+        └── controller/ContactoControllerTest.java  Pruebas del controlador (MockMvc)
 ```
 
 ---
@@ -90,23 +95,15 @@ Ejecución:
 cd backend/innovamadera-backend && mvn test
 ```
 
-## 📦 APK firmado
-
-La firma se configura en `app/build.gradle.kts` (`signingConfigs.release` → `app/innovamadera.jks`, alias `innova_key`).
-```bash
-./gradlew assembleRelease
-# Resultado: app/build/outputs/apk/release/app-release.apk
-```
-
 ---
 
-## 🔑 Firma Digital y Generación de APK Release
+## 🔑 Firma Digital y APK Release
 
-El proyecto cuenta con configuración de firma digital en `app/build.gradle.kts`:
+El proyecto cuenta con configuración de firma digital en `app/build.gradle.kts` (`signingConfigs.release`):
 - **Keystore:** `app/innovamadera.jks`
 - **Alias:** `innova_key`
 - **Algoritmo:** RSA 2048 bits (válido por 10.000 días)
-- **Ubicación del ejecutable:** `app/build/outputs/apk/release/app-release.apk`
+- **Ubicación del APK generado:** `app/build/outputs/apk/release/app-release.apk`
 
 Comando de compilación:
 ```bash
@@ -141,4 +138,4 @@ Comando de compilación:
 
 **Planificación:**
 - **GitHub:** Commits técnicos organizados por componente y desarrollador.
-- **Trello:** Tablero de planificación con historias de usuario y tareas en *Por hacer / En curso / Finalizado*.
+- **Trello:** Tablero de planificación con historias de usuario y tareas en *Por hacer / En curso / Finalizado*. / https://trello.com/b/TBAG0nST
