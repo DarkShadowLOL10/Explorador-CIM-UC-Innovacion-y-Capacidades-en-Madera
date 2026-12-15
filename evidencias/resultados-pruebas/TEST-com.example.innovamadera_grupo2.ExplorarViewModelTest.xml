@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.innovamadera_grupo2.ExplorarViewModelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-15T05:19:10.987Z" hostname="KARL" time="0.088">
+  <properties/>
+  <testcase name="el estado inicial contiene todos los resultados" classname="com.example.innovamadera_grupo2.ExplorarViewModelTest" time="0.065"/>
+  <testcase name="al iniciar carga los indicadores de la API externa" classname="com.example.innovamadera_grupo2.ExplorarViewModelTest" time="0.003"/>
+  <testcase name="actualizar indicadores vuelve a consultar la API" classname="com.example.innovamadera_grupo2.ExplorarViewModelTest" time="0.004"/>
+  <testcase name="cambiar la búsqueda filtra los resultados" classname="com.example.innovamadera_grupo2.ExplorarViewModelTest" time="0.002"/>
+  <testcase name="cambiar el tipo filtra por ese tipo" classname="com.example.innovamadera_grupo2.ExplorarViewModelTest" time="0.002"/>
+  <testcase name="limpiar filtros restablece el estado inicial" classname="com.example.innovamadera_grupo2.ExplorarViewModelTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -32,4 +32,12 @@ class ContenidoRepositoryTest : StringSpec({
 
         relacionados.none { it.id == contenido.id } shouldBe true
     }
+
+    "cada subclase define su propio texto (polimorfismo)" {
+        val formacion = ContenidoRepository.obtenerPorId("F-01").shouldNotBeNull()
+        val proyecto = ContenidoRepository.obtenerPorId("P-01").shouldNotBeNull()
+        formacion.textoContacto() shouldBe "Quiero inscribirme"
+        proyecto.textoContacto() shouldBe "Quiero que me contacten"
+        proyecto.fichaEstado().startsWith("Fase:") shouldBe true
+    }
 })

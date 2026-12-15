@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.innovamadera_grupo2.ExternalApiRepositoryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-15T05:19:11.075Z" hostname="KARL" time="0.096">
+  <properties/>
+  <testcase name="obtenerResumenIndicadores formatea UF, dólar y UTM" classname="com.example.innovamadera_grupo2.ExternalApiRepositoryTest" time="0.084"/>
+  <testcase name="si falta un indicador muestra N/D" classname="com.example.innovamadera_grupo2.ExternalApiRepositoryTest" time="0.003"/>
+  <testcase name="si la API falla devuelve un mensaje de error y no lanza excepción" classname="com.example.innovamadera_grupo2.ExternalApiRepositoryTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -99,7 +99,7 @@ fun DetalleScreen(
             Text(text = contenido.titulo, style = MaterialTheme.typography.headlineSmall)
             Text(text = contenido.descripcion, style = MaterialTheme.typography.bodyLarge)
             Text(
-                text = "Estado: ${contenido.estado}  ·  Año: ${contenido.anio}",
+                text = contenido.fichaEstado(),
                 style = MaterialTheme.typography.bodyMedium
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -136,7 +136,7 @@ fun DetalleScreen(
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Quiero que me contacten")
+                Text(contenido.textoContacto())
             }
 
             Spacer(modifier = Modifier.height(8.dp))

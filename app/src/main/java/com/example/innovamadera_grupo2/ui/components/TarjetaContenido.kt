@@ -20,7 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.innovamadera_grupo2.model.Contenido
-import com.example.innovamadera_grupo2.model.TipoContenido
+import com.example.innovamadera_grupo2.model.Proyecto
 import com.example.innovamadera_grupo2.ui.theme.InnovaMadera_Grupo2Theme
 
 // Tarjeta que resume un contenido del catálogo
@@ -76,8 +76,8 @@ fun TarjetaContenido(
 fun TarjetaContenidoPreview() {
     InnovaMadera_Grupo2Theme {
         TarjetaContenido(
-            contenido = Contenido(
-                id = "P-01", tipo = TipoContenido.PROYECTO,
+            contenido = Proyecto(
+                id = "P-01",
                 titulo = "Bosque Urbano Modular",
                 descripcion = "Sistema constructivo de baja huella para densificar barrios.",
                 anio = "2026", estado = "En desarrollo",

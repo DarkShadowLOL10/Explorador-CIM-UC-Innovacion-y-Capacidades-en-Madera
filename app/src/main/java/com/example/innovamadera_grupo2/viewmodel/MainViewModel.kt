@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 // AppNavigation ejecuta el evento con el NavController.
 class MainViewModel : ViewModel() {
 
-    private val _navigationEvents = MutableSharedFlow<NavigationEvent>(replay = 1, extraBufferCapacity = 1)
+    private val _navigationEvents = MutableSharedFlow<NavigationEvent>(extraBufferCapacity = 1) // sin replay: no repite eventos al rotar
 
     // Se expone como flujo de solo lectura para que la UI no pueda emitir eventos
     val navigationEvents: SharedFlow<NavigationEvent> = _navigationEvents.asSharedFlow()

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.innovamadera_grupo2.ContactoViewModelTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-15T05:19:10.748Z" hostname="KARL" time="0.221">
+  <properties/>
+  <testcase name="un formulario vacío no es válido y marca todos los errores" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.118"/>
+  <testcase name="un correo sin arroba es inválido" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.003"/>
+  <testcase name="un formulario completo es válido" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.003"/>
+  <testcase name="escribir en un campo limpia su error" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.003"/>
+  <testcase name="al iniciar carga los registros del microservicio (GET)" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.005"/>
+  <testcase name="enviar un formulario inválido no llama al microservicio" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.005"/>
+  <testcase name="enviar un formulario válido hace POST y navega (onExito)" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.008"/>
+  <testcase name="si el microservicio falla informa el error y NO navega" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.008"/>
+  <testcase name="actualizar un registro válido hace PUT con su id" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.008"/>
+  <testcase name="actualizar con datos inválidos no llama al microservicio" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.005"/>
+  <testcase name="eliminar un registro llama a DELETE y recarga la lista" classname="com.example.innovamadera_grupo2.ContactoViewModelTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

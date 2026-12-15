@@ -37,6 +37,7 @@ public class ContactoController {
     // POST /api/contactos - Crear un nuevo contacto
     @PostMapping
     public ResponseEntity<ContactoEntity> crear(@Valid @RequestBody ContactoEntity contacto) {
+        contacto.setId(null); // un POST siempre crea: evita sobrescribir otro registro
         ContactoEntity nuevo = repository.save(contacto);
         return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
     }

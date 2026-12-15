@@ -1,5 +1,7 @@
 package com.example.innovamadera_grupo2.ui.screens
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
@@ -52,6 +55,7 @@ import com.example.innovamadera_grupo2.navigation.Screen
 import com.example.innovamadera_grupo2.ui.components.BarraBusqueda
 import com.example.innovamadera_grupo2.ui.components.BarraInferior
 import com.example.innovamadera_grupo2.ui.components.BarraSuperior
+import com.example.innovamadera_grupo2.ui.components.EscudoUC
 import com.example.innovamadera_grupo2.ui.components.FiltrosHorizontales
 import com.example.innovamadera_grupo2.ui.components.FiltrosVerticales
 import com.example.innovamadera_grupo2.ui.components.TarjetaContenido
@@ -206,6 +210,7 @@ fun ExplorarMediana(
     viewModel: ExplorarViewModel,
     onContenidoClick: (Contenido) -> Unit
 ) {
+    val indicadores by viewModel.indicadores.collectAsState()
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BarraBusqueda(
             texto = estado.busqueda,
@@ -218,7 +223,9 @@ fun ExplorarMediana(
             style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
-        ListaResultados(estado.resultados, 2, favoritos, onContenidoClick, viewModel::limpiarFiltros)
+        ListaResultados(estado.resultados, 2, favoritos, onContenidoClick, viewModel::limpiarFiltros) {
+            BannerIndicadores(indicadores, onActualizar = { viewModel.cargarIndicadores() })
+        }
     }
 }
 
@@ -231,10 +238,12 @@ fun ExplorarExpandida(
     viewModel: ExplorarViewModel,
     onContenidoClick: (Contenido) -> Unit
 ) {
+    val indicadores by viewModel.indicadores.collectAsState()
     Row(modifier = modifier) {
         Column(
             modifier = Modifier
                 .width(280.dp)
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -248,7 +257,9 @@ fun ExplorarExpandida(
                 style = MaterialTheme.typography.labelLarge
             )
         }
-        ListaResultados(estado.resultados, 3, favoritos, onContenidoClick, viewModel::limpiarFiltros)
+        ListaResultados(estado.resultados, 3, favoritos, onContenidoClick, viewModel::limpiarFiltros) {
+            BannerIndicadores(indicadores, onActualizar = { viewModel.cargarIndicadores() })
+        }
     }
 }
 
@@ -259,7 +270,8 @@ fun ListaResultados(
     columnas: Int,
     favoritos: Set<String>,
     onContenidoClick: (Contenido) -> Unit,
-    onLimpiar: () -> Unit
+    onLimpiar: () -> Unit,
+    encabezado: (@Composable () -> Unit)? = null   // se desplaza junto con la lista
 ) {
     if (resultados.isEmpty()) {
         Column(
@@ -268,6 +280,7 @@ fun ListaResultados(
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            encabezado?.invoke()
             Text("No hay resultados para tu búsqueda.")
             Spacer(modifier = Modifier.height(12.dp))
             OutlinedButton(onClick = onLimpiar) { Text("Limpiar filtros") }
@@ -280,6 +293,9 @@ fun ListaResultados(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            if (encabezado != null) {
+                item(span = { GridItemSpan(maxLineSpan) }) { encabezado() }
+            }
             items(resultados, key = { it.id }) { contenido ->
                 TarjetaContenido(
                     contenido = contenido,

@@ -58,13 +58,14 @@ class ExplorarViewModelTest : StringSpec({
     "cambiar la búsqueda filtra los resultados" {
         val (vm, _) = crearViewModel()
 
-        vm.onBusquedaChange("Torre")
+        vm.onBusquedaChange("Bosque")
         val estado = vm.estado.value
 
-        estado.busqueda shouldBe "Torre"
+        estado.busqueda shouldBe "Bosque"
+        estado.resultados.shouldNotBeEmpty()
         estado.resultados.all {
-            it.titulo.contains("Torre", ignoreCase = true) ||
-                it.descripcion.contains("Torre", ignoreCase = true)
+            it.titulo.contains("Bosque", ignoreCase = true) ||
+                it.descripcion.contains("Bosque", ignoreCase = true)
         } shouldBe true
     }
 
@@ -80,7 +81,7 @@ class ExplorarViewModelTest : StringSpec({
 
     "limpiar filtros restablece el estado inicial" {
         val (vm, _) = crearViewModel()
-        vm.onBusquedaChange("Torre")
+        vm.onBusquedaChange("Bosque")
         vm.onTipoChange(TipoContenido.PROYECTO)
 
         vm.limpiarFiltros()

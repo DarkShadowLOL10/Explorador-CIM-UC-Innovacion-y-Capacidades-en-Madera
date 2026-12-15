@@ -79,4 +79,14 @@ class ContactoControllerTest {
         mockMvc.perform(delete("/api/contactos/99"))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void crearIgnoraElIdEnviado() throws Exception {
+        when(repository.save(any(ContactoEntity.class))).thenAnswer(inv -> inv.getArgument(0));
+        mockMvc.perform(post("/api/contactos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(JSON_VALIDO.replaceFirst("\\{", "{\"id\":5,")))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").doesNotExist());
+    }
 }

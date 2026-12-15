@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.innovamadera_grupo2.ContenidoRepositoryTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-15T05:19:10.970Z" hostname="KARL" time="0.016">
+  <properties/>
+  <testcase name="obtenerPorId retorna el contenido correcto" classname="com.example.innovamadera_grupo2.ContenidoRepositoryTest" time="0.003"/>
+  <testcase name="buscar por palabra clave filtra correctamente" classname="com.example.innovamadera_grupo2.ContenidoRepositoryTest" time="0.003"/>
+  <testcase name="obtenerRelacionados no incluye al propio contenido" classname="com.example.innovamadera_grupo2.ContenidoRepositoryTest" time="0.001"/>
+  <testcase name="cada subclase define su propio texto (polimorfismo)" classname="com.example.innovamadera_grupo2.ContenidoRepositoryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
