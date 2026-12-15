@@ -114,18 +114,21 @@ Comando de compilación:
 
 ## 🚀 Pasos para Ejecutar
 
+**Requisitos:** Java 17+ y Maven 3.9+ (comprobar con `java -version` y `mvn -v`).
+
 1. **Iniciar el Backend Spring Boot:**
    ```bash
    cd backend/innovamadera-backend
    mvn spring-boot:run
    ```
-   *(El servidor iniciará en el puerto 8080 con base de datos H2 en archivo (`./data`, persiste al reiniciar) en `http://localhost:8080/api/contactos`)*
+   *(Puerto 8080, base de datos H2 en archivo (`./data`, persiste al reiniciar). Comprobar en `http://localhost:8080/api/contactos`. Si `mvn` no se reconoce en Windows, usar la ruta completa a `mvn.cmd` y definir `JAVA_HOME`.)*
 
 2. **Iniciar la Aplicación Android:**
-   - Abrir el proyecto en Android Studio.
-   - Ejecutar en emulador (*Medium Phone*) o dispositivo físico.
-   - La app se conectará automáticamente al microservicio Spring Boot (`10.0.2.2:8080`) y a la API Externa.
+   * Abrir el proyecto en Android Studio y esperar el Gradle Sync.
+   * Ejecutar en el **emulador** (*Medium Phone*).
+   * La app se conecta al microservicio (`10.0.2.2:8080`) y a la API Externa.
 
+> `10.0.2.2` solo funciona en el emulador, no en un teléfono físico. Run (▶) instala la versión debug y el APK firmado instala la release: hay que desinstalar una antes de instalar la otra.
 ---
 
 ## 👥 Integrantes y Trabajo Colaborativo
